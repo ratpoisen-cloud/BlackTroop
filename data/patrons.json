@@ -1,0 +1,183 @@
+{
+  "$schema": "black-company-patrons-v1",
+  "patronRules": {
+    "selection": "Перед началом миссии игрок выбирает 1 Покровителя (Взятого или Госпожу), чей Контракт действует весь бой.",
+    "contractSlot": "Покровитель добавляет 2 уникальные карты Контракта в колоду игрока (итого 20 карт) и активирует глобальное правило: Благосклонность + Цена."
+  },
+  "patrons": [
+    {
+      "id": "the-lady",
+      "name": "Госпожа",
+      "title": "Императрица Северной Империи",
+      "portrait": "assets/characters/the-lady.jpg",
+      "fieldSprite": "assets/characters/the-lady-field.png",
+      "blessing": "Все карты типов 'sorcery' и 'tactic' получают +2 к урону и +2 к Броне.",
+      "price": "Имперский дедлайн: начиная с 7-го хода Отряд теряет по 2 Морали в конце каждого хода.",
+      "cards": [
+        {
+          "id": "pat_lady_decree",
+          "name": "Имперский указ",
+          "type": "sorcery",
+          "cost": 1,
+          "copies": 1,
+          "target": "all_allies",
+          "effect": "Даёт +1 Приказ и +4 Брони всем офицерам."
+        },
+        {
+          "id": "pat_lady_black_fire",
+          "name": "Чёрное пламя",
+          "type": "sorcery",
+          "cost": 2,
+          "copies": 1,
+          "target": "enemy_line",
+          "effect": "Наносит 14 магического урона всем врагам на линии и сжигает 1 Помеху в руке."
+        }
+      ]
+    },
+    {
+      "id": "soulcatcher",
+      "name": "Душелов",
+      "title": "Взятая — Мастер интриг",
+      "portrait": "assets/characters/soulcatcher.jpg",
+      "fieldSprite": "assets/characters/soulcatcher-field.png",
+      "blessing": "В начале каждого хода 1 случайная карта в руке стоит 0 Приказов.",
+      "price": "Двойная игра: эта удешевлённая карта выбирает случайную допустимую цель.",
+      "cards": [
+        {
+          "id": "pat_sc_borrowed_voices",
+          "name": "Чужие голоса",
+          "type": "sorcery",
+          "cost": 1,
+          "copies": 1,
+          "target": "enemy_any",
+          "effect": "Копирует намерение атаки врага и наносит этот урон другому случайному врагу (или 8 урона)."
+        },
+        {
+          "id": "pat_sc_double_cross",
+          "name": "Тайный сговор",
+          "type": "tactic",
+          "cost": 0,
+          "copies": 1,
+          "target": "hand",
+          "effect": "Возьмите 2 карты. 1 случайная карта в руке получает +1 к стоимости до конца хода."
+        }
+      ]
+    },
+    {
+      "id": "limper",
+      "name": "Хромой",
+      "title": "Взятый — Неумирающий полководец",
+      "portrait": "assets/characters/limper.jpg",
+      "fieldSprite": "assets/characters/limper-field.png",
+      "blessing": "Все атаки офицеров наносят +3 урона. В начале боя наносит 5 урона всем врагам.",
+      "price": "Ярость пепла: каждый раз, когда офицер разыгрывает атакующую карту, он получает 1 ед. урона.",
+      "cards": [
+        {
+          "id": "pat_lm_cinder_wave",
+          "name": "Волна пепла",
+          "type": "sorcery",
+          "cost": 1,
+          "copies": 1,
+          "target": "all_enemies",
+          "effect": "Наносит 7 урона и накладывает 2 Горения всем врагам. Наносит 2 урона всем вашим офицерам."
+        },
+        {
+          "id": "pat_lm_undying_spite",
+          "name": "Неистребимая злоба",
+          "type": "tactic",
+          "cost": 1,
+          "copies": 1,
+          "target": "enemy_front",
+          "effect": "Наносит 10 урона + урон, потерянный выбранным офицером (макс. +10)."
+        }
+      ]
+    },
+    {
+      "id": "shifter",
+      "name": "Перевёртыш",
+      "title": "Взятый — Оборотень и лазутчик",
+      "portrait": "assets/characters/shifter.jpg",
+      "fieldSprite": "assets/characters/shifter-field.png",
+      "blessing": "Раз в ход вы можете бесплатно поменять местами двух офицеров или сменить намерение одного обычного врага.",
+      "price": "Ненадёжный облик: в конце каждого хода 1 случайный офицер теряет 2 Брони.",
+      "cards": [
+        {
+          "id": "pat_sh_skin_shift",
+          "name": "Смена обличья",
+          "type": "sorcery",
+          "cost": 0,
+          "copies": 1,
+          "target": "hand",
+          "effect": "Превращает выбранную карту в руке в случайную карту другого офицера стоимостью 1–2 со скидкой -1."
+        },
+        {
+          "id": "pat_sh_feral_ambush",
+          "name": "Звериный выпад",
+          "type": "tactic",
+          "cost": 1,
+          "copies": 1,
+          "target": "enemy_any",
+          "effect": "Наносит 7 урона и накладывает 3 Кровотечения. Если цель в тылу — перетаскивает её в Авангард."
+        }
+      ]
+    },
+    {
+      "id": "hanged-man",
+      "name": "Повешенный",
+      "title": "Взятый — Палач и жнец",
+      "portrait": "assets/characters/hanged-man.jpg",
+      "fieldSprite": "assets/characters/hanged-man-field.png",
+      "blessing": "Атаки по врагам с <30% ОЗ наносят +50% урона. Убийство врага даёт +2 Анналов вместо +1.",
+      "price": "Петля судьбы: вы начинаете бой с -1 Морали (5/10 вместо 6/10).",
+      "cards": [
+        {
+          "id": "pat_hm_noose",
+          "name": "Удавка",
+          "type": "sorcery",
+          "cost": 1,
+          "copies": 1,
+          "target": "enemy_any",
+          "effect": "Накладывает 3 Уязвимости. Если у врага <= 10 ОЗ, мгновенно казнит его."
+        },
+        {
+          "id": "pat_hm_gallows_toll",
+          "name": "Дань виселице",
+          "type": "tactic",
+          "cost": 1,
+          "copies": 1,
+          "target": "enemy_front",
+          "effect": "Наносит 8 урона. Если враг погибает, даёт +1 Приказ и +3 Припаса."
+        }
+      ]
+    },
+    {
+      "id": "silent-man",
+      "name": "Молчун",
+      "title": "Мастер Тишины / Загадочный чародей",
+      "portrait": "assets/characters/silent-man.jpg",
+      "fieldSprite": "assets/characters/silent-man-field.png",
+      "blessing": "Враги в первом раунде не могут применять баффы, призыв и проклятия (Безмолвие). Магия 'sorcery' игнорирует любую Броню.",
+      "price": "Обет молчания: вы не можете играть больше 1 карты стоимостью 2+ за один ход.",
+      "cards": [
+        {
+          "id": "pat_sm_word_of_silence",
+          "name": "Печать безмолвия",
+          "type": "sorcery",
+          "cost": 1,
+          "copies": 1,
+          "target": "enemy_any",
+          "effect": "Отменяет текущее намерение врага (кроме обычной атаки) и наносит 6 магического урона."
+        },
+        {
+          "id": "pat_sm_quiet_ward",
+          "name": "Тихий оберег",
+          "type": "sorcery",
+          "cost": 1,
+          "copies": 1,
+          "target": "all_allies",
+          "effect": "Даёт 6 Брони всем офицерам и сжигает 1 Проклятие из сброса или руки."
+        }
+      ]
+    }
+  ]
+}

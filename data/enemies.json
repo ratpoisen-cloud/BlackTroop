@@ -1,0 +1,284 @@
+{
+  "$schema": "black-company-enemies-v1",
+  "enemies": [
+    {
+      "id": "beryl-watch",
+      "name": "Стражник Берила",
+      "tier": "common",
+      "regions": ["beryl"],
+      "row": "front",
+      "hp": 14,
+      "armor": 3,
+      "tags": ["human", "syndicate"],
+      "portrait": "assets/bestiary/beryl-watch.jpg",
+      "sprite": "assets/enemies/beryl-watch.png",
+      "intents": [
+        { "type": "attack", "value": 5, "weight": 60, "note": "Удар алебардой" },
+        { "type": "defend", "value": 5, "weight": 40, "note": "Поднять щит" }
+      ]
+    },
+    {
+      "id": "riot-ringleader",
+      "name": "Зачинщик бунта",
+      "tier": "elite",
+      "regions": ["beryl"],
+      "row": "front",
+      "hp": 24,
+      "armor": 2,
+      "tags": ["human", "syndicate", "leader"],
+      "portrait": "assets/bestiary/riot-ringleader.jpg",
+      "sprite": "assets/enemies/riot-ringleader.png",
+      "intents": [
+        { "type": "buff_allies", "value": 2, "weight": 40, "note": "+2 к атаке всех союзников на линии" },
+        { "type": "attack", "value": 7, "weight": 40, "note": "Грязный удар" },
+        { "type": "morale_hit", "value": 1, "weight": 20, "note": "-1 Морали Отряда" }
+      ]
+    },
+    {
+      "id": "conspirator",
+      "name": "Заговорщик",
+      "tier": "common",
+      "regions": ["beryl", "charm"],
+      "row": "back",
+      "hp": 12,
+      "armor": 0,
+      "tags": ["human", "syndicate", "ranged"],
+      "portrait": "assets/bestiary/conspirator.jpg",
+      "sprite": "assets/enemies/conspirator.png",
+      "intents": [
+        { "type": "curse_deck", "cardId": "burden_betrayal", "weight": 50, "note": "Кладет карту 'Предательство' в сброс игрока" },
+        { "type": "attack_back", "value": 4, "weight": 50, "note": "Выстрел из арбалета" }
+      ]
+    },
+    {
+      "id": "syndicate-rebel",
+      "name": "Боевик Синдиката",
+      "tier": "common",
+      "regions": ["beryl"],
+      "row": "front",
+      "hp": 16,
+      "armor": 0,
+      "tags": ["human", "syndicate"],
+      "portrait": "assets/bestiary/syndicate-rebel.jpg",
+      "sprite": "assets/enemies/syndicate-rebel.png",
+      "intents": [
+        { "type": "attack", "value": 6, "weight": 70, "note": "Быстрая атака" },
+        { "type": "attack_multi", "value": 3, "hits": 2, "weight": 30, "note": "Два удара кинжалом (3x2)" }
+      ]
+    },
+    {
+      "id": "traitor-guard",
+      "name": "Гвардеец-предатель",
+      "tier": "elite",
+      "regions": ["beryl", "juniper"],
+      "row": "front",
+      "hp": 26,
+      "armor": 6,
+      "tags": ["human", "armored"],
+      "portrait": "assets/bestiary/traitor-guard.jpg",
+      "sprite": "assets/enemies/traitor-guard.png",
+      "intents": [
+        { "type": "attack", "value": 8, "weight": 55, "note": "Тяжёлый удар" },
+        { "type": "defend_attack", "armor": 6, "damage": 4, "weight": 45, "note": "+6 Брони и 4 урона" }
+      ]
+    },
+    {
+      "id": "forest-ambusher",
+      "name": "Лесной засадник",
+      "tier": "common",
+      "regions": ["juniper", "opal"],
+      "row": "back",
+      "hp": 13,
+      "armor": 0,
+      "tags": ["human", "ranged", "ambush"],
+      "portrait": "assets/bestiary/forest-ambusher.jpg",
+      "sprite": "assets/enemies/forest-ambusher.png",
+      "passive": "В первый ход боя наносит +3 урона.",
+      "intents": [
+        { "type": "attack_ranged", "value": 6, "weight": 70, "note": "Выстрел из укрытия" },
+        { "type": "apply_bleed", "damage": 4, "bleed": 2, "weight": 30, "note": "4 урона + 2 Кровотечения" }
+      ]
+    },
+    {
+      "id": "rebel-cavalry",
+      "name": "Мятежный всадник",
+      "tier": "elite",
+      "regions": ["juniper", "black-gate"],
+      "row": "front",
+      "hp": 24,
+      "armor": 4,
+      "tags": ["human", "cavalry"],
+      "portrait": "assets/bestiary/rebel-cavalry.jpg",
+      "sprite": "assets/enemies/rebel-cavalry.png",
+      "passive": "Наносит x2 урон, если на линии нет Казарм (barracks).",
+      "intents": [
+        { "type": "charge", "value": 9, "weight": 60, "note": "Кавалерийский наскок" },
+        { "type": "switch_lane_attack", "value": 6, "weight": 40, "note": "Смена линии и удар на 6" }
+      ]
+    },
+    {
+      "id": "marsh-hound",
+      "name": "Болотная гончая",
+      "tier": "common",
+      "regions": ["opal"],
+      "row": "front",
+      "hp": 12,
+      "armor": 0,
+      "tags": ["beast", "marsh"],
+      "portrait": "assets/bestiary/marsh-hound.jpg",
+      "sprite": "assets/enemies/marsh-hound.png",
+      "intents": [
+        { "type": "attack", "value": 5, "weight": 60, "note": "Укус" },
+        { "type": "apply_bleed", "damage": 3, "bleed": 2, "weight": 40, "note": "Рваная рана (3 урона + 2 Кровотечения)" }
+      ]
+    },
+    {
+      "id": "marsh-spitter",
+      "name": "Болотный плевун",
+      "tier": "common",
+      "regions": ["opal"],
+      "row": "back",
+      "hp": 14,
+      "armor": 0,
+      "tags": ["beast", "marsh", "ranged"],
+      "portrait": "assets/bestiary/marsh-spitter.jpg",
+      "sprite": "assets/enemies/marsh-spitter.png",
+      "intents": [
+        { "type": "apply_poison", "damage": 3, "poison": 3, "weight": 70, "note": "Кислотный плевок (3 урона + 3 Яда)" },
+        { "type": "strip_armor", "value": 5, "weight": 30, "note": "Разъедает 5 Брони" }
+      ]
+    },
+    {
+      "id": "marsh-bomber",
+      "name": "Болотный подрывник",
+      "tier": "elite",
+      "regions": ["opal"],
+      "row": "front",
+      "hp": 18,
+      "armor": 0,
+      "tags": ["beast", "marsh", "explosive"],
+      "portrait": "assets/bestiary/marsh-bomber.jpg",
+      "sprite": "assets/enemies/marsh-bomber.png",
+      "passive": "При смерти взрывается: наносит 6 урона всем на этой линии (и врагам, и офицеру).",
+      "intents": [
+        { "type": "suicide_blast", "value": 12, "weight": 50, "note": "Готовится взорваться на 12 урона (через 1 ход)" },
+        { "type": "attack", "value": 6, "weight": 50, "note": "Таран" }
+      ]
+    },
+    {
+      "id": "rose-legionary",
+      "name": "Легионер Белой Розы",
+      "tier": "common",
+      "regions": ["juniper", "black-gate"],
+      "row": "front",
+      "hp": 20,
+      "armor": 6,
+      "tags": ["human", "white-rose", "armored"],
+      "portrait": "assets/bestiary/rose-legionary.jpg",
+      "sprite": "assets/enemies/rose-legionary.png",
+      "intents": [
+        { "type": "defend", "value": 6, "weight": 45, "note": "Сомкнуть строй (+6 Брони)" },
+        { "type": "attack", "value": 7, "weight": 55, "note": "Копейный удар" }
+      ]
+    },
+    {
+      "id": "rose-vanguard",
+      "name": "Авангард Белой Розы",
+      "tier": "elite",
+      "regions": ["juniper", "black-gate"],
+      "row": "front",
+      "hp": 30,
+      "armor": 8,
+      "tags": ["human", "white-rose", "armored"],
+      "portrait": "assets/bestiary/rose-vanguard.jpg",
+      "sprite": "assets/enemies/rose-vanguard.png",
+      "intents": [
+        { "type": "attack", "value": 10, "weight": 50, "note": "Сокрушающий удар" },
+        { "type": "buff_armor_all", "value": 4, "weight": 50, "note": "Даёт +4 Брони всему ряду" }
+      ]
+    },
+    {
+      "id": "siege-sapper",
+      "name": "Осадный сапёр",
+      "tier": "elite",
+      "regions": ["black-gate"],
+      "row": "back",
+      "hp": 20,
+      "armor": 3,
+      "tags": ["human", "white-rose", "siege"],
+      "portrait": "assets/bestiary/siege-sapper.jpg",
+      "sprite": "assets/enemies/siege-sapper.png",
+      "intents": [
+        { "type": "damage_tower", "value": 8, "weight": 60, "note": "Подрыв башни (8 урона укреплению на линии)" },
+        { "type": "attack_aoe_line", "value": 6, "weight": 40, "note": "Осколочный заряд (6 урона офицеру и башне)" }
+      ]
+    },
+    {
+      "id": "barrow-skeleton",
+      "name": "Скелет Курганов",
+      "tier": "common",
+      "regions": ["barrows"],
+      "row": "front",
+      "hp": 15,
+      "armor": 2,
+      "tags": ["undead", "barrows"],
+      "portrait": "assets/bestiary/barrow-skeleton.jpg",
+      "sprite": "assets/enemies/barrow-skeleton.png",
+      "passive": "Воскресает с 5 ОЗ в конце хода, если не добит магией или огнём (1 раз за бой).",
+      "intents": [
+        { "type": "attack", "value": 6, "weight": 75, "note": "Ржавый клинок" },
+        { "type": "defend", "value": 4, "weight": 25, "note": "Костяной щит" }
+      ]
+    },
+    {
+      "id": "barrow-ghost",
+      "name": "Призрак Курганов",
+      "tier": "elite",
+      "regions": ["barrows", "charm"],
+      "row": "back",
+      "hp": 18,
+      "armor": 0,
+      "tags": ["undead", "magic", "ethereal"],
+      "portrait": "assets/bestiary/barrow-ghost.jpg",
+      "sprite": "assets/enemies/barrow-ghost.png",
+      "passive": "Бесплотный: получает -50% физического урона (полный урон от магии 'sorcery'). Блокируется Нуль-полем Душки.",
+      "intents": [
+        { "type": "magic_pierce", "value": 6, "weight": 55, "note": "Ледяное касание (игнорирует Броню)" },
+        { "type": "curse_deck", "cardId": "burden_whisper", "weight": 45, "note": "Шёпот Кургана (замешивает Проклятие)" }
+      ]
+    },
+    {
+      "id": "grave-wight",
+      "name": "Могильный умертвий",
+      "tier": "elite",
+      "regions": ["barrows"],
+      "row": "front",
+      "hp": 32,
+      "armor": 6,
+      "tags": ["undead", "armored", "barrows"],
+      "portrait": "assets/bestiary/grave-wight.jpg",
+      "sprite": "assets/enemies/grave-wight.png",
+      "intents": [
+        { "type": "attack", "value": 11, "weight": 50, "note": "Могильная секира" },
+        { "type": "drain_morale", "damage": 6, "morale": 1, "weight": 50, "note": "Удар (6 урона) + -1 Морали" }
+      ]
+    },
+    {
+      "id": "shadow-beast",
+      "name": "Тварь Тени",
+      "tier": "elite",
+      "regions": ["barrows", "charm"],
+      "row": "front",
+      "hp": 28,
+      "armor": 0,
+      "tags": ["shadow", "magic"],
+      "portrait": "assets/bestiary/shadow-beast.jpg",
+      "sprite": "assets/enemies/shadow-beast.png",
+      "passive": "Меняет линию после получения урона (1 раз за ход). Отключает скачок при Душке на линии.",
+      "intents": [
+        { "type": "attack_multi", "value": 5, "hits": 2, "weight": 60, "note": "Раздирание тенью (5x2)" },
+        { "type": "weaken_officer", "value": 2, "weight": 40, "note": "Накладывает 2 Слабости на офицера" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,489 @@
+{
+  "$schema": "black-company-officers-v1",
+  "deckRules": {
+    "selectedOfficersPerRun": 3,
+    "baseSquadCards": [
+      {
+        "id": "base_formation_strike",
+        "name": "Удар строя",
+        "type": "tactic",
+        "cost": 1,
+        "copies": 2,
+        "target": "enemy_front",
+        "effect": "Наносит 6 урона врагу на линии офицера."
+      },
+      {
+        "id": "base_raise_shields",
+        "name": "Сомкнуть щиты",
+        "type": "tactic",
+        "cost": 1,
+        "copies": 2,
+        "target": "ally_officer",
+        "effect": "Даёт 7 Брони выбранному офицеру."
+      },
+      {
+        "id": "base_redeploy",
+        "name": "Передислокация",
+        "type": "tactic",
+        "cost": 0,
+        "copies": 2,
+        "target": "ally_officer",
+        "effect": "Перемещает офицера на свободную или соседнюю линию и даёт 3 Брони."
+      }
+    ],
+    "startingCommandPerTurn": 3,
+    "startingHandSize": 5,
+    "campBaseHp": 40,
+    "startingMorale": 6
+  },
+  "officers": [
+    {
+      "id": "captain",
+      "name": "Капитан",
+      "role": "Командир / Генератор приказов",
+      "hp": 28,
+      "startingArmor": 2,
+      "sprite": "assets/officers/captain.png",
+      "portrait": "assets/officers/captain-portrait.jpg",
+      "passive": {
+        "name": "Железный контракт",
+        "description": "При убийстве врага в ход игрока Отряд получает +1 Морали (не чаще 1 раза за ход)."
+      },
+      "activeAbility": {
+        "name": "Общий сбор",
+        "cooldown": 3,
+        "description": "Даёт +1 Приказ в этом ходу и +4 Брони всем офицерам."
+      },
+      "cards": [
+        {
+          "id": "cap_command_word",
+          "name": "Приказ командира",
+          "type": "tactic",
+          "cost": 0,
+          "copies": 1,
+          "target": "self",
+          "effect": "Даёт +1 Приказ. Возьмите 1 карту."
+        },
+        {
+          "id": "cap_hold_the_line",
+          "name": "Держать строй",
+          "type": "tactic",
+          "cost": 1,
+          "copies": 1,
+          "target": "all_allies",
+          "effect": "Все офицеры получают 5 Брони. Если Мораль >= 7, получают 8 Брони."
+        },
+        {
+          "id": "cap_coordinated_strike",
+          "name": "Слаженный натиск",
+          "type": "tactic",
+          "cost": 2,
+          "copies": 1,
+          "target": "enemy_front",
+          "effect": "Наносит 10 урона + 3 урона за каждого другого живого офицера на поле."
+        },
+        {
+          "id": "cap_black_standard",
+          "name": "Чёрное знамя",
+          "type": "gear",
+          "cost": 1,
+          "copies": 1,
+          "target": "ally_officer",
+          "effect": "Экипировка: в начале каждого хода офицер и соседи получают +2 Брони и +1 к урону атак."
+        }
+      ]
+    },
+    {
+      "id": "lieutenant",
+      "name": "Лейтенант",
+      "role": "Танк / Защитник линии",
+      "hp": 34,
+      "startingArmor": 4,
+      "sprite": "assets/officers/lieutenant.png",
+      "portrait": "assets/officers/lieutenant-portrait.jpg",
+      "passive": {
+        "name": "Стальной щит",
+        "description": "Любое укрепление (башня) на линии Лейтенанта получает +4 макс. ОЗ и +2 к эффективности."
+      },
+      "activeAbility": {
+        "name": "Перехват",
+        "cooldown": 2,
+        "description": "Лейтенант получает 8 Брони и до конца хода врага принимает на себя атаки с соседней линии."
+      },
+      "cards": [
+        {
+          "id": "lt_shield_wall",
+          "name": "Стена щитов",
+          "type": "tactic",
+          "cost": 1,
+          "copies": 1,
+          "target": "ally_officer",
+          "effect": "Даёт 10 Брони. Броня не сгорает в начале следующего хода (Сохранение)."
+        },
+        {
+          "id": "lt_shield_bash",
+          "name": "Таран щитом",
+          "type": "tactic",
+          "cost": 1,
+          "copies": 1,
+          "target": "enemy_front",
+          "effect": "Наносит урон, равный текущей Броне Лейтенанта + 4."
+        },
+        {
+          "id": "lt_fortify_post",
+          "name": "Укрепить позицию",
+          "type": "structure",
+          "cost": 1,
+          "copies": 1,
+          "target": "tower_slot",
+          "effect": "Строит Казармы (Тир 1) или улучшает существующую башню на 1 тир."
+        },
+        {
+          "id": "lt_unyielding",
+          "name": "Непоколебимость",
+          "type": "tactic",
+          "cost": 2,
+          "copies": 1,
+          "target": "self",
+          "effect": "Даёт 14 Брони и накладывает Провокацию на свою и соседние линии на 1 ход."
+        }
+      ]
+    },
+    {
+      "id": "croaker",
+      "name": "Костоправ",
+      "role": "Лекарь / Чистка колоды / Летописец",
+      "hp": 22,
+      "startingArmor": 0,
+      "sprite": "assets/officers/croaker.png",
+      "portrait": "assets/officers/croaker-portrait.jpg",
+      "passive": {
+        "name": "Летопись Отряда",
+        "description": "За каждые 3 убитых врага в бою восстанавливает 2 ОЗ самому раненому офицеру и даёт +1 Припас."
+      },
+      "activeAbility": {
+        "name": "Полевая перевязка",
+        "cooldown": 2,
+        "description": "Лечит 6 ОЗ выбранному офицеру и снимает с него 1 негативный эффект (Яд / Кровотечение / Предательство)."
+      },
+      "cards": [
+        {
+          "id": "cr_poultice",
+          "name": "Припарка и спирт",
+          "type": "tactic",
+          "cost": 1,
+          "copies": 1,
+          "target": "ally_officer",
+          "effect": "Лечит 7 ОЗ и даёт 3 Брони."
+        },
+        {
+          "id": "cr_triage",
+          "name": "Сортировка раненых",
+          "type": "tactic",
+          "cost": 0,
+          "copies": 1,
+          "target": "hand",
+          "effect": "Возьмите 2 карты, затем сбросьте 1 карту (если сброшена Помеха/Проклятие — сожгите её навсегда в этом бою)."
+        },
+        {
+          "id": "cr_annals_entry",
+          "name": "Запись в Летопись",
+          "type": "tactic",
+          "cost": 1,
+          "copies": 1,
+          "target": "self",
+          "effect": "Даёт +1 Морали, +4 Брони Лагерю. Если в руке есть Проклятие, сжигает 1 Проклятие."
+        },
+        {
+          "id": "cr_surgical_cut",
+          "name": "Анатомический разрез",
+          "type": "tactic",
+          "cost": 1,
+          "copies": 1,
+          "target": "enemy_any",
+          "effect": "Наносит 5 урона (игнорирует Броню) и накладывает 2 Слабости (-25% урона врага на 2 хода)."
+        }
+      ]
+    },
+    {
+      "id": "elmo",
+      "name": "Эльмо",
+      "role": "Ветеран / Стабильный боец",
+      "hp": 30,
+      "startingArmor": 2,
+      "sprite": "assets/officers/elmo.png",
+      "portrait": "assets/officers/elmo-portrait.jpg",
+      "passive": {
+        "name": "Старая закалка",
+        "description": "Невосприимчив к снижению Морали и картам Паники. Атаки Эльмо наносят +2 урона против врагов с Бронёй."
+      },
+      "activeAbility": {
+        "name": "Бывалый совет",
+        "cooldown": 3,
+        "description": "Снижает стоимость самой дорогой карты в руке на 1 Приказ до конца хода."
+      },
+      "cards": [
+        {
+          "id": "el_gritty_slash",
+          "name": "Рутинная рубка",
+          "type": "tactic",
+          "cost": 1,
+          "copies": 1,
+          "target": "enemy_front",
+          "effect": "Наносит 8 урона. Если враг выжил, Эльмо получает 4 Брони."
+        },
+        {
+          "id": "el_veteran_discipline",
+          "name": "Сержантский окрик",
+          "type": "tactic",
+          "cost": 0,
+          "copies": 1,
+          "target": "self",
+          "effect": "Даёт +1 Морали. Сожгите до 1 карты Помехи в руке."
+        },
+        {
+          "id": "el_armor_breaker",
+          "name": "Пролом строя",
+          "type": "tactic",
+          "cost": 1,
+          "copies": 1,
+          "target": "enemy_front",
+          "effect": "Снимает до 8 Брони с цели, затем наносит 6 урона."
+        },
+        {
+          "id": "el_last_stand",
+          "name": "Стоять насмерть",
+          "type": "tactic",
+          "cost": 2,
+          "copies": 1,
+          "target": "enemy_line",
+          "effect": "Наносит 9 урона всем врагам на линии Эльмо и даёт 6 Брони."
+        }
+      ]
+    },
+    {
+      "id": "one_eye",
+      "name": "Одноглазый",
+      "role": "Боевой маг / АоЕ и иллюзии",
+      "hp": 20,
+      "startingArmor": 0,
+      "sprite": "assets/officers/one_eye.png",
+      "portrait": "assets/officers/one_eye-portrait.jpg",
+      "passive": {
+        "name": "Старый плут",
+        "description": "Если в отряде есть Гоблин: заклинания получают +2 к урону, но каждые 3 хода 1 случайная карта в руке меняет цель или стоит +1."
+      },
+      "activeAbility": {
+        "name": "Дым и искры",
+        "cooldown": 3,
+        "description": "Накладывает Ослепление (50% промаха / -4 урона) на всех врагов на одной линии."
+      },
+      "cards": [
+        {
+          "id": "oe_spear_of_bone",
+          "name": "Костяное копьё",
+          "type": "sorcery",
+          "cost": 1,
+          "copies": 1,
+          "target": "enemy_any",
+          "effect": "Наносит 8 магического урона любой цели (достаёт тыл). Игнорирует физическую броню."
+        },
+        {
+          "id": "oe_fog_decoy",
+          "name": "Морок-обманка",
+          "type": "sorcery",
+          "cost": 1,
+          "copies": 1,
+          "target": "ally_officer",
+          "effect": "Даёт 6 Брони и Уклонение (первая атака по офицеру в этом ходу наносит 0 урона)."
+        },
+        {
+          "id": "oe_ash_storm",
+          "name": "Вихрь пепла",
+          "type": "sorcery",
+          "cost": 2,
+          "copies": 1,
+          "target": "enemy_line",
+          "effect": "Наносит 10 магического урона всем врагам на линии и накладывает 2 Горения."
+        },
+        {
+          "id": "oe_wizard_tower",
+          "name": "Круг чародея",
+          "type": "structure",
+          "cost": 1,
+          "copies": 1,
+          "target": "tower_slot",
+          "effect": "Строит Башню чародеев (Тир 1) или улучшает существующую башню."
+        }
+      ]
+    },
+    {
+      "id": "goblin",
+      "name": "Гоблин",
+      "role": "Маг-диверсант / Яды и проклятия",
+      "hp": 21,
+      "startingArmor": 0,
+      "sprite": "assets/officers/goblin.png",
+      "portrait": "assets/officers/goblin-portrait.jpg",
+      "passive": {
+        "name": "Злобная смекалка",
+        "description": "При наложении дебаффа (Яд/Уязвимость/Слабость) на врага добавляет +1 стак сверху."
+      },
+      "activeAbility": {
+        "name": "Мерзкий фокус",
+        "cooldown": 2,
+        "description": "Накладывает 3 Яда на выбранного врага и меняет местами врагов в переднем и заднем ряду линии."
+      },
+      "cards": [
+        {
+          "id": "gb_toad_venom",
+          "name": "Жабий яд",
+          "type": "sorcery",
+          "cost": 1,
+          "copies": 1,
+          "target": "enemy_any",
+          "effect": "Наносит 4 магического урона и накладывает 4 Яда (бьёт в начале хода врага)."
+        },
+        {
+          "id": "gb_hex_bones",
+          "name": "Порча на костях",
+          "type": "sorcery",
+          "cost": 0,
+          "copies": 1,
+          "target": "enemy_any",
+          "effect": "Накладывает 2 Уязвимости (+25% входящего урона на 2 хода)."
+        },
+        {
+          "id": "gb_corrosive_cloud",
+          "name": "Едкий туман",
+          "type": "sorcery",
+          "cost": 2,
+          "copies": 1,
+          "target": "all_enemies",
+          "effect": "Накладывает 3 Яда и снимает 5 Брони со всех врагов на поле."
+        },
+        {
+          "id": "gb_dirty_trick",
+          "name": "Подлянка",
+          "type": "tactic",
+          "cost": 1,
+          "copies": 1,
+          "target": "enemy_front",
+          "effect": "Прерывает или снижает на 50% атаку врага, если на нём есть Яд; иначе наносит 6 урона."
+        }
+      ]
+    },
+    {
+      "id": "raven",
+      "name": "Ворон",
+      "role": "Убийца / Снайпер по тылам",
+      "hp": 24,
+      "startingArmor": 1,
+      "sprite": "assets/officers/raven.png",
+      "portrait": "assets/officers/raven-portrait.jpg",
+      "passive": {
+        "name": "Одинокий волк",
+        "description": "Наносит +35% урона, если на соседних линиях нет союзных эффектов баффа на Ворона. Игнорирует прикрытие Авангарда."
+      },
+      "activeAbility": {
+        "name": "Меткий бросок",
+        "cooldown": 2,
+        "description": "Наносит 7 урона любому врагу (включая тыл). Если цель убита — кулдаун сбрасывается."
+      },
+      "cards": [
+        {
+          "id": "rv_throwing_knives",
+          "name": "Веер клинков",
+          "type": "tactic",
+          "cost": 1,
+          "copies": 1,
+          "target": "enemy_any",
+          "effect": "Наносит 4 урона дважды (можно по разным целям, включая задний ряд)."
+        },
+        {
+          "id": "rv_execute",
+          "name": "Хладнокровная казнь",
+          "type": "tactic",
+          "cost": 1,
+          "copies": 1,
+          "target": "enemy_any",
+          "effect": "Наносит 8 урона. Если у цели меньше 50% ОЗ, наносит 14 урона."
+        },
+        {
+          "id": "rv_shadow_step",
+          "name": "Уход в тень",
+          "type": "tactic",
+          "cost": 0,
+          "copies": 1,
+          "target": "self",
+          "effect": "Ворон перемещается на любую линию, получает 4 Брони и следующая его атака +4 урона."
+        },
+        {
+          "id": "rv_bleeding_edge",
+          "name": "Отравленное жало",
+          "type": "gear",
+          "cost": 1,
+          "copies": 1,
+          "target": "self",
+          "effect": "Экипировка: все атаки Ворона дополнительно накладывают 2 Кровотечения."
+        }
+      ]
+    },
+    {
+      "id": "darling",
+      "name": "Душка",
+      "role": "Нуль-поле / Антимаг и контроль",
+      "hp": 22,
+      "startingArmor": 1,
+      "sprite": "assets/officers/darling.png",
+      "portrait": "assets/officers/darling-portrait.jpg",
+      "passive": {
+        "name": "Нуль-поле",
+        "description": "На линии Душки отключается вся магия: враги не могут кастовать заклинания/проклятия, но Башня чародеев на этой линии не работает."
+      },
+      "activeAbility": {
+        "name": "Тихий взор",
+        "cooldown": 2,
+        "description": "Снимает все баффы и щиты с одного врага и отменяет его магическое намерение."
+      },
+      "cards": [
+        {
+          "id": "dr_null_aura",
+          "name": "Подавление чар",
+          "type": "tactic",
+          "cost": 1,
+          "copies": 1,
+          "target": "all_enemies",
+          "effect": "Расширяет Нуль-поле на все линии до конца хода врага (блокирует вражеские чары и призыв)."
+        },
+        {
+          "id": "dr_clear_mind",
+          "name": "Ясный ум",
+          "type": "tactic",
+          "cost": 0,
+          "copies": 1,
+          "target": "hand",
+          "effect": "Сжигает до 2 Проклятий в руке. За каждую сожжённую карту даёт +1 Приказ."
+        },
+        {
+          "id": "dr_white_rose_oath",
+          "name": "Надежда Розы",
+          "type": "tactic",
+          "cost": 1,
+          "copies": 1,
+          "target": "all_allies",
+          "effect": "Даёт +2 Морали и 4 Брони всем офицерам."
+        },
+        {
+          "id": "dr_sapper_support",
+          "name": "Укрытие сапёров",
+          "type": "structure",
+          "cost": 1,
+          "copies": 1,
+          "target": "tower_slot",
+          "effect": "Строит Сапёрный пост (Тир 1) или улучшает существующую башню."
+        }
+      ]
+    }
+  ]
+}

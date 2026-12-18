@@ -1,0 +1,170 @@
+[
+  {
+    "id": "beryl",
+    "name": "Гавань Берила",
+    "short": "Гавань Берила",
+    "x": 30,
+    "y": 69,
+    "story": "Синдикат запер гавань. Пока в порту горят склады, у нас есть одна ночь, чтобы пробиться к кораблям.",
+    "outro": "На рассвете мы отплыли. Капитан пересчитал людей и велел мне оставить в книге место для тех, кто ещё доберётся своим ходом.",
+    "rule": "Контрабанда",
+    "effect": "За каждого павшего врага ещё +1 припас.",
+    "waves": [
+      ["beryl-watch", "syndicate-rebel", "conspirator"],
+      ["syndicate-rebel conspirator", "", "beryl-watch"],
+      ["beryl-watch", "riot-ringleader conspirator", "syndicate-rebel"],
+      ["", "beryl-lord", "syndicate-rebel"]
+    ],
+    "boss": {
+      "id": "beryl-lord",
+      "name": "Лорд Синдиката",
+      "hp": 38,
+      "armor": 4,
+      "intents": [
+        { "type": "attack", "value": 8, "weight": 65, "note": "Удар тесаком" },
+        { "type": "summon", "weight": 35, "note": "Призыв боевика", "summon": "syndicate-rebel" }
+      ]
+    }
+  },
+  {
+    "id": "opal",
+    "name": "Топи Опала",
+    "short": "Топи Опала",
+    "x": 45,
+    "y": 54,
+    "story": "Местные отказались вести нас через топи. Под настилом ходит что-то большое. Вчера оно перевернуло лодку с лошадьми.",
+    "outro": "Змея утянуло на дно. Мы жгли сапоги и сушили бинты на ветках. Впереди впервые за неделю показались горы.",
+    "rule": "Трясина",
+    "effect": "Яд обеих сторон получает +1 заряд при наложении.",
+    "waves": [
+      ["marsh-hound", "marsh-spitter", "marsh-hound"],
+      ["marsh-spitter", "marsh-bomber", "forest-ambusher"],
+      ["marsh-bomber marsh-spitter", "marsh-hound", "marsh-hound"],
+      ["marsh-spitter", "opal-drake", "marsh-hound"]
+    ],
+    "boss": {
+      "id": "opal-drake",
+      "name": "Болотный змей",
+      "hp": 46,
+      "armor": 8,
+      "intents": [
+        { "type": "apply_poison", "damage": 6, "poison": 3, "weight": 50, "note": "Ядовитое дыхание" },
+        { "type": "attack_aoe_line", "value": 10, "weight": 50, "note": "Удар хвостом по офицеру и башне" }
+      ]
+    }
+  },
+  {
+    "id": "juniper",
+    "name": "Ущелье Можжевельника",
+    "short": "Можжевельник",
+    "x": 36,
+    "y": 27,
+    "story": "Стрелы посыпались с обоих склонов. Белая Роза ждала нас у моста. Пока обоз разворачивается, надо удержать перевал.",
+    "outro": "С моста сняли белые знамёна. По ту сторону перевала нет ни одного огонька. Даже наши колдуны идут молча.",
+    "rule": "Узкий перевал",
+    "effect": "Лесные засадники наносят на 2 урона больше.",
+    "waves": [
+      ["forest-ambusher", "rose-legionary", "forest-ambusher"],
+      ["rebel-cavalry", "", "traitor-guard forest-ambusher"],
+      ["rose-legionary", "rose-vanguard forest-ambusher", "forest-ambusher"],
+      ["", "vanguard-general forest-ambusher", "rose-legionary"]
+    ],
+    "boss": {
+      "id": "vanguard-general",
+      "name": "Генерал авангарда",
+      "hp": 48,
+      "armor": 6,
+      "intents": [
+        { "type": "attack_multi", "value": 6, "hits": 2, "weight": 65, "note": "Парные сабли" },
+        { "type": "buff_armor_all", "value": 4, "weight": 35, "note": "Стена щитов авангарда" }
+      ]
+    }
+  },
+  {
+    "id": "barrows",
+    "name": "Шепчущие Курганы",
+    "short": "Курганы",
+    "x": 62,
+    "y": 20,
+    "story": "Я записал имена погибших. К полуночи кто-то стал читать их вслух из-под земли. Продержимся до рассвета — сожжём гробницу.",
+    "outro": "Погребальные камни разом осели. Никто больше не слышал шёпота, но я всё равно запер книгу на два замка.",
+    "rule": "Древний холод",
+    "effect": "Призраки получают вдвое меньше физического урона.",
+    "waves": [
+      ["barrow-skeleton", "barrow-ghost", "barrow-skeleton"],
+      ["barrow-ghost", "grave-wight", "barrow-skeleton"],
+      ["shadow-beast", "barrow-skeleton barrow-ghost", "barrow-skeleton"],
+      ["barrow-ghost", "barrow-king", "barrow-skeleton"]
+    ],
+    "boss": {
+      "id": "barrow-king",
+      "name": "Король Курганов",
+      "hp": 49,
+      "armor": 7,
+      "intents": [
+        { "type": "magic_pierce", "value": 9, "weight": 60, "note": "Ледяная длань сквозь броню" },
+        { "type": "summon", "weight": 40, "note": "Поднять скелета", "summon": "barrow-skeleton" }
+      ]
+    }
+  },
+  {
+    "id": "black-gate",
+    "name": "Чёрные Врата",
+    "short": "Чёрные Врата",
+    "x": 72,
+    "y": 44,
+    "story": "Маршал Белой Розы подтянул к стенам метательные машины. За воротами нет второго рубежа. Сапёры уже слышат подкоп.",
+    "outro": "Последний камень угодил в пустую кухню. Повар сказал, что мы отделались дёшево. Из пролома уже виден шпиль Башни.",
+    "rule": "Осадный вал",
+    "effect": "Башни сильнее на 2. Каждый третий ход лагерь теряет 3 ОЗ.",
+    "waves": [
+      ["siege-sapper", "rose-legionary", "rose-legionary"],
+      ["rose-vanguard", "siege-sapper", "rebel-cavalry"],
+      ["rebel-cavalry siege-sapper", "rose-vanguard", "rose-legionary"],
+      ["siege-sapper", "siege-marshal", "siege-sapper"]
+    ],
+    "boss": {
+      "id": "siege-marshal",
+      "name": "Осадный маршал",
+      "hp": 54,
+      "armor": 10,
+      "intents": [
+        { "type": "attack_aoe_line", "value": 12, "weight": 65, "note": "Таран по башне и офицеру" },
+        {
+          "type": "defend_attack",
+          "damage": 7,
+          "armor": 6,
+          "weight": 35,
+          "note": "Удар под щитом • +6 брони"
+        }
+      ]
+    }
+  },
+  {
+    "id": "charm",
+    "name": "Башня Чар",
+    "short": "Башня Чар",
+    "x": 83,
+    "y": 67,
+    "story": "У подножия Башни нас встретил Хромой в доспехах из живого огня. На его приказе стояла та же печать, что и на нашем.",
+    "outro": "К рассвету огонь в доспехах погас. Капитан положил на стол две половины печати. За поход нам заплатили сполна. О цене на этих страницах и так достаточно сказано.",
+    "rule": "Всплеск силы",
+    "effect": "Все карты чар стоят на 1 приказ меньше.",
+    "waves": [
+      ["traitor-guard", "shadow-beast", "conspirator"],
+      ["shadow-beast barrow-ghost", "traitor-guard", "conspirator"],
+      ["traitor-guard conspirator", "shadow-beast", "traitor-guard"],
+      ["shadow-beast", "limper-avatar conspirator", "traitor-guard"]
+    ],
+    "boss": {
+      "id": "limper-avatar",
+      "name": "Аватар Хромого",
+      "hp": 66,
+      "armor": 12,
+      "intents": [
+        { "type": "magic_pierce", "value": 11, "weight": 45, "note": "Чёрный огонь сквозь броню" },
+        { "type": "attack_multi", "value": 7, "hits": 2, "weight": 55, "note": "Двойной удар" }
+      ]
+    }
+  }
+]

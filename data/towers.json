@@ -1,0 +1,142 @@
+{
+  "$schema": "black-company-towers-v1",
+  "towerRules": {
+    "maxSlotsPerBattlefield": 2,
+    "upgradeRule": "Розыгрыш карты постройки на уже занятый слот того же типа повышает тир (1 -> 2 -> 3). Либо апгрейд за Припасы между ходами.",
+    "triggerOrder": ["barracks", "crossbow", "sapper", "wizards"]
+  },
+  "towers": [
+    {
+      "id": "barracks",
+      "name": "Казармы Железной Стражи",
+      "role": "Оборона линии / Броня / Провокация",
+      "buildCost": { "command": 1, "supplies": 0 },
+      "upgradeCosts": {
+        "toTier2": { "command": 1, "supplies": 2 },
+        "toTier3": { "command": 2, "supplies": 4 }
+      },
+      "tiers": [
+        {
+          "tier": 1,
+          "hp": 12,
+          "sprite": "assets/towers/barracks-1.png",
+          "endOfTurnEffect": "Даёт +4 Брони офицеру на этой линии (или поглощает 4 урона в Лагерь, если линия пуста).",
+          "passive": "Принимает удары вместо Лагеря."
+        },
+        {
+          "tier": 2,
+          "hp": 20,
+          "sprite": "assets/towers/barracks-2.png",
+          "endOfTurnEffect": "Даёт +7 Брони офицеру на этой линии.",
+          "passive": "Наносит 3 ответного урона каждому врагу, атакующему эту линию в ближнем бою."
+        },
+        {
+          "tier": 3,
+          "hp": 30,
+          "sprite": "assets/towers/barracks-3.png",
+          "endOfTurnEffect": "Даёт +10 Брони офицеру на этой линии и +1 Морали (1 раз за бой).",
+          "passive": "Наносит 5 ответного урона в ближнем бою. 1 раз за ход перемещение офицера на эту линию стоит 0 Приказов."
+        }
+      ]
+    },
+    {
+      "id": "crossbow",
+      "name": "Арбалетная башня",
+      "role": "Точечный урон / Снайпер по тылам",
+      "buildCost": { "command": 1, "supplies": 0 },
+      "upgradeCosts": {
+        "toTier2": { "command": 1, "supplies": 2 },
+        "toTier3": { "command": 2, "supplies": 4 }
+      },
+      "tiers": [
+        {
+          "tier": 1,
+          "hp": 8,
+          "sprite": "assets/towers/crossbow-1.png",
+          "endOfTurnEffect": "Наносит 4 физического урона первому врагу на своей линии.",
+          "passive": null
+        },
+        {
+          "tier": 2,
+          "hp": 14,
+          "sprite": "assets/towers/crossbow-2.png",
+          "endOfTurnEffect": "Наносит 7 физического урона врагу с наименьшим ОЗ на своей линии (игнорирует прикрытие Авангарда).",
+          "passive": null
+        },
+        {
+          "tier": 3,
+          "hp": 20,
+          "sprite": "assets/towers/crossbow-3.png",
+          "endOfTurnEffect": "Наносит 10 физического урона врагу с наименьшим ОЗ на ЛЮБОЙ линии и накладывает 1 Уязвимость.",
+          "passive": "Если выстрел убивает цель — следующая башня в цепи наносит +2 урона."
+        }
+      ]
+    },
+    {
+      "id": "sapper",
+      "name": "Сапёрный пост",
+      "role": "Снятие брони / Мины / Инженерия",
+      "buildCost": { "command": 1, "supplies": 0 },
+      "upgradeCosts": {
+        "toTier2": { "command": 1, "supplies": 2 },
+        "toTier3": { "command": 2, "supplies": 4 }
+      },
+      "tiers": [
+        {
+          "tier": 1,
+          "hp": 10,
+          "sprite": "assets/towers/sapper-1.png",
+          "endOfTurnEffect": "Снимает 4 Брони со всех врагов на линии. Если брони нет — наносит 3 урона.",
+          "passive": null
+        },
+        {
+          "tier": 2,
+          "hp": 16,
+          "sprite": "assets/towers/sapper-2.png",
+          "endOfTurnEffect": "Снимает 8 Брони со всех врагов на линии и закладывает Мину (6 урона первому атакующему врагу).",
+          "passive": null
+        },
+        {
+          "tier": 3,
+          "hp": 24,
+          "sprite": "assets/towers/sapper-3.png",
+          "endOfTurnEffect": "Снимает всю Броню с врагов на линии и закладывает Мину на 10 урона.",
+          "passive": "Первая карта типа 'tactic' или 'gear' в каждом ходу стоит на 1 Приказ меньше."
+        }
+      ]
+    },
+    {
+      "id": "wizards",
+      "name": "Башня чародеев",
+      "role": "Усиление магии / Добор карт",
+      "buildCost": { "command": 1, "supplies": 0 },
+      "upgradeCosts": {
+        "toTier2": { "command": 1, "supplies": 2 },
+        "toTier3": { "command": 2, "supplies": 4 }
+      },
+      "tiers": [
+        {
+          "tier": 1,
+          "hp": 8,
+          "sprite": "assets/towers/wizards-1.png",
+          "endOfTurnEffect": "В начале следующего хода игрок просматривает 1 верхнюю карту колоды (Scry 1).",
+          "passive": "+2 к урону всех карт типа 'sorcery'. Отключается, если на линии стоит Душка."
+        },
+        {
+          "tier": 2,
+          "hp": 14,
+          "sprite": "assets/towers/wizards-2.png",
+          "endOfTurnEffect": "В начале следующего хода игрок берёт +1 дополнительную карту.",
+          "passive": "+4 к урону всех карт типа 'sorcery'. Отключается, если на линии стоит Душка."
+        },
+        {
+          "tier": 3,
+          "hp": 18,
+          "sprite": "assets/towers/wizards-3.png",
+          "endOfTurnEffect": "В начале следующего хода игрок берёт +1 карту и получает +1 Приказ, если в прошлом ходу была сыграна 'sorcery'.",
+          "passive": "+6 к урону 'sorcery'. Первая карта 'sorcery' за ход стоит на 1 Приказ меньше."
+        }
+      ]
+    }
+  ]
+}
