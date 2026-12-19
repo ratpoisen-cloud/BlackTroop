@@ -1,8 +1,8 @@
 import { art } from './art'
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { summary } from './summaries'
 import type { ReactNode, ButtonHTMLAttributes } from 'react'
-import { X, Shield, Swords, Heart, Star, Crown, Flame } from 'lucide-react'
+import { X, Shield, Swords, Heart, Star, Crown, Flame, ZoomIn, ZoomOut } from 'lucide-react'
 import { cards, enemy, missions, officer, patron } from '../engine/types'
 import type { Game } from '../engine/types'
 
@@ -113,7 +113,7 @@ export function Dialog({
 }
 export function Portrait({ id }: { id: string }) {
   const data = officer[id] ?? patron[id] ?? enemy[id]
-  return <img className="portrait" alt={data.name} src={art(data.portrait)} draggable={false} />
+  return <img className="portrait" alt={data.name} title={data.name} src={art(data.portrait)} draggable={false} />
 }
 export function Stats({ hp, armor }: { hp: number; armor: number }) {
   return (
@@ -183,7 +183,8 @@ const artwork: Record<string, number> = {
 }
 export function CardFace({ id, price, random }: { id: string; price?: number; random?: boolean }) {
   const c = cards[id],
-    i = artwork[id] ?? 7
+    i = artwork[id] ?? 7,
+    owner = officer[c.owner] ?? patron[c.owner]
   return (
     <div className={'cardFace ' + c.type}>
       <div className="art">
@@ -210,7 +211,47 @@ export function CardFace({ id, price, random }: { id: string; price?: number; ra
       <b>{c.name}</b>
       <span className="effect">{c.effect}</span>
       <span className="briefEffect">{summary[id] ?? 'Сыграйте, чтобы сжечь.'}</span>
-      {c.owner && <img className="author" src={art((officer[c.owner] ?? patron[c.owner]).portrait)} alt="" />}
+      {owner && (
+        <>
+          <img className="author" src={art(owner.portrait)} alt={owner.name} title={owner.name} />
+          <small className="cardOwner">{owner.name}</small>
+        </>
+      )}
+    </div>
+  )
+}
+function ScoutPortraits({ index }: { index: number }) {
+  const { boss, figure } = missions[index]
+  const [selected, select] = useState<number | null>(null)
+  const cast = [{ ...boss, portrait: enemy[boss.id].portrait }, ...(figure ? [figure] : [])]
+  const active = selected === null ? undefined : cast[selected]
+  return (
+    <div className="scoutPortraits">
+      <div className="cast">
+        {cast.map(({ name, label, portrait }, i) => (
+          <button
+            key={portrait}
+            aria-expanded={selected === i}
+            aria-label={name}
+            onClick={() => select(selected === i ? null : i)}
+          >
+            <img className="portrait" src={art(portrait)} alt={name} />
+            <span>
+              <small>{label}</small>
+              <b>{name}</b>
+            </span>
+            {selected === i ? <ZoomOut /> : <ZoomIn />}
+          </button>
+        ))}
+      </div>
+      {active && (
+        <figure>
+          <button aria-label="Свернуть портрет" onClick={() => select(null)}>
+            <img className="portrait" src={art(active.portrait)} alt={active.name} />
+          </button>
+          <figcaption>{active.lore}</figcaption>
+        </figure>
+      )}
     </div>
   )
 }
@@ -218,12 +259,13 @@ export function Scout({ index }: { index: number }) {
   const m = missions[index]
   return (
     <>
+      <ScoutPortraits key={m.id} index={index} />
       <p className="notice">
         <Flame /> {m.rule} • {m.effect}
       </p>
       {m.waves.map((w, i) => (
         <div className="scout" key={i}>
-          <h3>{i === 3 ? 'Бой с предводителем' : 'Волна ' + roman[i]}</h3>
+          <h3>{i === 3 ? 'Последняя волна' : 'Волна ' + roman[i]}</h3>
           {w.flatMap((row, l) =>
             row
               ? row.split(' ').map((id) => {
@@ -233,6 +275,7 @@ export function Scout({ index }: { index: number }) {
                       <Portrait id={id} />
                       <div>
                         <b>{e.name}</b> <Stats hp={e.hp} armor={e.armor} />
+                        {e.lore && <p className="lore">{e.lore}</p>}
                         <p>
                           {['Верхняя линия', 'Центр', 'Нижняя линия'][l]} ·{' '}
                           {e.row === 'back' ? 'Тыл' : 'Авангард'}
@@ -258,7 +301,7 @@ export function Help() {
         <Swords /> Как выиграть
       </h3>
       <p>
-        Разбейте три волны и предводителя со свитой. Берегите лагерь (40 ОЗ) и хотя бы одного офицера. Раненые
+        Разбейте четыре волны противников. Берегите лагерь (40 ОЗ) и хотя бы одного героя. Раненые
         вернутся в следующей главе. Можно увезти до 6 припасов.
       </p>
       <h3>
@@ -284,8 +327,9 @@ export function Help() {
         <Crown /> Контракт и ресурсы
       </h3>
       <p>
-        В колоде 6 общих карт, по 4 карты трёх офицеров и 2 карты покровителя. У каждого контракта есть цена.
-        Без офицера его карты недоступны до конца боя.
+        В колоде 6 общих карт, по 4 карты трёх героев и 2 карты поддержки. Выбирайте между Госпожой,
+        четырьмя Взятыми и Молчуном, колдуном Отряда. У каждого контракта есть цена.
+        Карты выбывшего героя недоступны до конца боя.
       </p>
       <p>
         Мораль от 8 усиливает атаки на 25%, при 2 и ниже в сброс попадает «Паника». Падение офицера отнимает 2

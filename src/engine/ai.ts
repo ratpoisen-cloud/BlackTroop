@@ -34,7 +34,7 @@ export function wave(s: Game) {
   m.waves[s.wave].forEach((row, lane) => {
     if (row) row.split(' ').forEach((id) => spawn(s, id, lane))
   })
-  say(s, s.wave === 3 ? 'Предводитель • ' + m.boss.name : 'Волна ' + (s.wave + 1))
+  say(s, s.wave === 3 ? 'Последняя волна • ' + m.boss.name : 'Волна ' + (s.wave + 1))
 }
 const magic = ['magic_pierce', 'curse_deck', 'weaken_officer', 'summon']
 export const isMagic = (e: Enemy) => magic.includes(e.intent.type)

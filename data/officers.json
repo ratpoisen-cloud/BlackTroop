@@ -40,7 +40,7 @@
     {
       "id": "captain",
       "name": "Капитан",
-      "role": "Командир / Генератор приказов",
+      "role": "Командир Чёрного Отряда",
       "hp": 28,
       "startingArmor": 2,
       "sprite": "assets/officers/captain.png",
@@ -96,7 +96,7 @@
     {
       "id": "lieutenant",
       "name": "Лейтенант",
-      "role": "Танк / Защитник линии",
+      "role": "Заместитель Капитана",
       "hp": 34,
       "startingArmor": 4,
       "sprite": "assets/officers/lieutenant.png",
@@ -152,7 +152,7 @@
     {
       "id": "croaker",
       "name": "Костоправ",
-      "role": "Лекарь / Чистка колоды / Летописец",
+      "role": "Лекарь и летописец Чёрного Отряда",
       "hp": 22,
       "startingArmor": 0,
       "sprite": "assets/officers/croaker.png",
@@ -208,7 +208,7 @@
     {
       "id": "elmo",
       "name": "Эльмо",
-      "role": "Ветеран / Стабильный боец",
+      "role": "Сержант Чёрного Отряда",
       "hp": 30,
       "startingArmor": 2,
       "sprite": "assets/officers/elmo.png",
@@ -264,7 +264,7 @@
     {
       "id": "one_eye",
       "name": "Одноглазый",
-      "role": "Боевой маг / АоЕ и иллюзии",
+      "role": "Колдун Чёрного Отряда",
       "hp": 20,
       "startingArmor": 0,
       "sprite": "assets/officers/one_eye.png",
@@ -320,7 +320,7 @@
     {
       "id": "goblin",
       "name": "Гоблин",
-      "role": "Маг-диверсант / Яды и проклятия",
+      "role": "Колдун Чёрного Отряда",
       "hp": 21,
       "startingArmor": 0,
       "sprite": "assets/officers/goblin.png",
@@ -376,7 +376,7 @@
     {
       "id": "raven",
       "name": "Ворон",
-      "role": "Убийца / Снайпер по тылам",
+      "role": "Дворянин из Опала, защитник Душечки",
       "hp": 24,
       "startingArmor": 1,
       "sprite": "assets/officers/raven.png",
@@ -431,15 +431,15 @@
     },
     {
       "id": "darling",
-      "name": "Душка",
-      "role": "Нуль-поле / Антимаг и контроль",
+      "name": "Душечка",
+      "role": "Подопечная Ворона",
       "hp": 22,
       "startingArmor": 1,
       "sprite": "assets/officers/darling.png",
       "portrait": "assets/officers/darling-portrait.jpg",
       "passive": {
         "name": "Нуль-поле",
-        "description": "На линии Душки отключается вся магия: враги не могут кастовать заклинания/проклятия, но Башня чародеев на этой линии не работает."
+        "description": "На линии Душечки отключается вся магия: враги не могут кастовать заклинания/проклятия, но Башня чародеев на этой линии не работает."
       },
       "activeAbility": {
         "name": "Тихий взор",

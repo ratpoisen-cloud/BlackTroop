@@ -6,7 +6,8 @@ const atlas = import.meta.glob<string>(
   [
     '../../assets/**/*.{jpg,png}',
     '!../../assets/officers/*.png',
-    '!../../assets/characters/{the-lady,shifter,soulcatcher,silent-man,limper,hanged-man}-field.png',
+    '!../../assets/characters/{beryl-lord,vanguard-general,siege-marshal,limper-avatar}.jpg',
+    '!../../assets/characters/{the-lady,shifter,soulcatcher,silent-man,limper-avatar,hanged-man}-field.png',
   ],
   { eager: true, import: 'default' },
 )

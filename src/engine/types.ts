@@ -37,6 +37,7 @@ interface Foe {
   portrait: string
   sprite: string
   passive?: string
+  lore?: string
   intents: Intent[]
 }
 export const enemy = byId<Foe>([
@@ -45,8 +46,8 @@ export const enemy = byId<Foe>([
     ...boss,
     row: 'front',
     tier: 'boss',
-    portrait: 'assets/characters/' + boss.id + '.jpg',
-    sprite: 'assets/characters/' + boss.id + '-field.png',
+    portrait: boss.portrait ?? 'assets/characters/' + (boss.art ?? boss.id) + '.jpg',
+    sprite: 'assets/characters/' + (boss.art ?? boss.id) + '-field.png',
   })),
 ])
 export type Card = (typeof officers)[number]['cards'][number] & { owner: string }

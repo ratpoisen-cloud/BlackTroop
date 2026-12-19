@@ -3,7 +3,7 @@
   "enemies": [
     {
       "id": "beryl-watch",
-      "name": "Стражник Берила",
+      "name": "Стражник Берилла",
       "tier": "common",
       "regions": ["beryl"],
       "row": "front",
@@ -52,7 +52,7 @@
     },
     {
       "id": "syndicate-rebel",
-      "name": "Боевик Синдиката",
+      "name": "Боец синих",
       "tier": "common",
       "regions": ["beryl"],
       "row": "front",
@@ -167,7 +167,7 @@
     },
     {
       "id": "rose-legionary",
-      "name": "Легионер Белой Розы",
+      "name": "Пехотинец мятежников",
       "tier": "common",
       "regions": ["juniper", "black-gate"],
       "row": "front",
@@ -183,7 +183,7 @@
     },
     {
       "id": "rose-vanguard",
-      "name": "Авангард Белой Розы",
+      "name": "Авангард мятежников",
       "tier": "elite",
       "regions": ["juniper", "black-gate"],
       "row": "front",
@@ -215,7 +215,7 @@
     },
     {
       "id": "barrow-skeleton",
-      "name": "Скелет Курганов",
+      "name": "Скелет Курганья",
       "tier": "common",
       "regions": ["barrows"],
       "row": "front",
@@ -232,7 +232,7 @@
     },
     {
       "id": "barrow-ghost",
-      "name": "Призрак Курганов",
+      "name": "Призрак Курганья",
       "tier": "elite",
       "regions": ["barrows", "charm"],
       "row": "back",
@@ -241,7 +241,7 @@
       "tags": ["undead", "magic", "ethereal"],
       "portrait": "assets/bestiary/barrow-ghost.jpg",
       "sprite": "assets/enemies/barrow-ghost.png",
-      "passive": "Бесплотный: получает -50% физического урона (полный урон от магии 'sorcery'). Блокируется Нуль-полем Душки.",
+      "passive": "Бесплотный: получает -50% физического урона (полный урон от магии 'sorcery'). Блокируется Нуль-полем Душечки.",
       "intents": [
         { "type": "magic_pierce", "value": 6, "weight": 55, "note": "Ледяное касание (игнорирует Броню)" },
         { "type": "curse_deck", "cardId": "burden_whisper", "weight": 45, "note": "Шёпот Кургана (замешивает Проклятие)" }
@@ -249,7 +249,7 @@
     },
     {
       "id": "grave-wight",
-      "name": "Могильный умертвий",
+      "name": "Могильный мертвец",
       "tier": "elite",
       "regions": ["barrows"],
       "row": "front",
@@ -274,7 +274,7 @@
       "tags": ["shadow", "magic"],
       "portrait": "assets/bestiary/shadow-beast.jpg",
       "sprite": "assets/enemies/shadow-beast.png",
-      "passive": "Меняет линию после получения урона (1 раз за ход). Отключает скачок при Душке на линии.",
+      "passive": "Меняет линию после получения урона (1 раз за ход). Отключает скачок при Душечке на линии.",
       "intents": [
         { "type": "attack_multi", "value": 5, "hits": 2, "weight": 60, "note": "Раздирание тенью (5x2)" },
         { "type": "weaken_officer", "value": 2, "weight": 40, "note": "Накладывает 2 Слабости на офицера" }

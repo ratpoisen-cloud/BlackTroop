@@ -148,6 +148,7 @@ function Details({
       <Dialog title="Контракт" close={close}>
         <div className="menu">
           <h3>{patron[s.pact].name}</h3>
+          <small>{patron[s.pact].title}</small>
           <p>{patron[s.pact].blessing}</p>
           <p>{patron[s.pact].price}</p>
           <Deck list={patron[s.pact].cards.map((c) => c.id)} />
@@ -214,10 +215,12 @@ function Details({
               </p>
               <IntentBadge s={s} e={x} />
               <p>{x.intent.note}</p>
+              {enemy[x.id].lore && <p>{enemy[x.id].lore}</p>}
               <p>{enemy[x.id].passive}</p>
             </>
           ) : (
             <>
+              <p>{officer[x.id].role}</p>
               <b>{officer[x.id].passive.name}</b>
               <p>{officer[x.id].passive.description}</p>
               <b>{officer[x.id].activeAbility.name}</b>
@@ -411,7 +414,7 @@ export function Battle({ s, tools, open, update, retry, leave, free }: Props) {
         <div className="wave">
           <span className="label">Ход {s.round}</span>
           <Ornament />
-          <b>{s.wave === 3 ? 'Предводитель' : 'Волна ' + (s.wave + 1) + ' / 4'}</b>
+          <b>{s.wave === 3 ? m.boss.name : 'Волна ' + (s.wave + 1) + ' / 4'}</b>
           <Ornament />
           <button onClick={() => open('scout')}>
             Разведка <ChevronRight />

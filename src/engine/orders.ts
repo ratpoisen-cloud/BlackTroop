@@ -12,6 +12,7 @@ import {
   morale,
   officer,
   officers,
+  patron,
   pick,
   region,
   say,
@@ -389,7 +390,7 @@ export function order(s: Game, a: Selection, t: string, two: string) {
   if (a.kind === 'change') {
     s.shifted = true
     e.intent = intent(s, e.id, e.intent.type)
-    say(s, 'Перевёртыш меняет намерение врага')
+    say(s, patron[s.pact].name + ' меняет намерение врага')
   } else if (a.kind === 'play') {
     const other = s.hand[+t],
       h = s.hand.splice(a.index, 1)[0],

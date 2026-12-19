@@ -1,14 +1,14 @@
 {
   "$schema": "black-company-patrons-v1",
   "patronRules": {
-    "selection": "Перед началом миссии игрок выбирает 1 Покровителя (Взятого или Госпожу), чей Контракт действует весь бой.",
-    "contractSlot": "Покровитель добавляет 2 уникальные карты Контракта в колоду игрока (итого 20 карт) и активирует глобальное правило: Благосклонность + Цена."
+    "selection": "Перед началом миссии игрок выбирает поддержку Госпожи, одного из Взятых или отрядного колдуна Молчуна на весь бой.",
+    "contractSlot": "Выбор поддержки добавляет 2 уникальные карты Контракта в колоду игрока (итого 20 карт) и активирует глобальное правило: Благосклонность + Цена."
   },
   "patrons": [
     {
       "id": "the-lady",
       "name": "Госпожа",
-      "title": "Императрица Северной Империи",
+      "title": "Правительница Империи, повелительница Взятых",
       "portrait": "assets/characters/the-lady.jpg",
       "fieldSprite": "assets/characters/the-lady-field.png",
       "blessing": "Все карты типов 'sorcery' и 'tactic' получают +2 к урону и +2 к Броне.",
@@ -37,7 +37,7 @@
     {
       "id": "soulcatcher",
       "name": "Душелов",
-      "title": "Взятая — Мастер интриг",
+      "title": "Из Десяти Взятых. Нанимает Отряд на службу Госпоже.",
       "portrait": "assets/characters/soulcatcher.jpg",
       "fieldSprite": "assets/characters/soulcatcher-field.png",
       "blessing": "В начале каждого хода 1 случайная карта в руке стоит 0 Приказов.",
@@ -66,7 +66,7 @@
     {
       "id": "limper",
       "name": "Хромой",
-      "title": "Взятый — Неумирающий полководец",
+      "title": "Один из Десяти Взятых, противник Душелова",
       "portrait": "assets/characters/limper.jpg",
       "fieldSprite": "assets/characters/limper-field.png",
       "blessing": "Все атаки офицеров наносят +3 урона. В начале боя наносит 5 урона всем врагам.",
@@ -94,8 +94,8 @@
     },
     {
       "id": "shifter",
-      "name": "Перевёртыш",
-      "title": "Взятый — Оборотень и лазутчик",
+      "name": "Меняющий Облик",
+      "title": "Один из Десяти Взятых, союзник Душелова",
       "portrait": "assets/characters/shifter.jpg",
       "fieldSprite": "assets/characters/shifter-field.png",
       "blessing": "Раз в ход вы можете бесплатно поменять местами двух офицеров или сменить намерение одного обычного врага.",
@@ -123,8 +123,8 @@
     },
     {
       "id": "hanged-man",
-      "name": "Повешенный",
-      "title": "Взятый — Палач и жнец",
+      "name": "Висельник",
+      "title": "Один из Десяти Взятых",
       "portrait": "assets/characters/hanged-man.jpg",
       "fieldSprite": "assets/characters/hanged-man-field.png",
       "blessing": "Атаки по врагам с <30% ОЗ наносят +50% урона. Убийство врага даёт +2 Анналов вместо +1.",
@@ -153,7 +153,7 @@
     {
       "id": "silent-man",
       "name": "Молчун",
-      "title": "Мастер Тишины / Загадочный чародей",
+      "title": "Колдун Чёрного Отряда, давший обет молчания",
       "portrait": "assets/characters/silent-man.jpg",
       "fieldSprite": "assets/characters/silent-man-field.png",
       "blessing": "Враги в первом раунде не могут применять баффы, призыв и проклятия (Безмолвие). Магия 'sorcery' игнорирует любую Броню.",

@@ -209,7 +209,7 @@ export function Campaign({
           <button className="leader" onClick={() => open('scout')} title="Разведка • посмотреть волны">
             <Portrait id={m.boss.id} />
             <div>
-              <small>Предводитель</small>
+              <small>{m.boss.label}</small>
               <b>{m.boss.name}</b>
             </div>
             <ChevronRight size={19} />
@@ -275,11 +275,11 @@ export function Squad({ party, save }: { party: Party; save: (p: Party) => void 
           {[...draft.team, draft.pact].map((id, i) => (
             <button key={i} onClick={() => focus(i)} className={slot === i ? 'on' : ''}>
               <Portrait id={id} />
-              <span>{laneNames[i] ?? 'Покровитель'}</span>
+              <span>{laneNames[i] ?? 'Поддержка'}</span>
             </button>
           ))}
         </div>
-        <h3>{magic ? 'Покровители' : 'Офицеры'}</h3>
+        <h3>{magic ? 'Поддержка' : 'Герои Отряда'}</h3>
         <div className="roster">
           {(magic ? patrons : officers).map((o) => (
             <button
@@ -305,13 +305,14 @@ export function Squad({ party, save }: { party: Party; save: (p: Party) => void 
               ? 'Выбрать контракт'
               : draft.team.includes(view)
                 ? 'Поменять местами'
-                : 'Заменить офицера'}
+                : 'Заменить героя'}
         </button>
       </div>
       <div className="bio">
         <h2>
           {item.name} {!magic && <Stats hp={officer[view].hp} armor={officer[view].startingArmor} />}
         </h2>
+        <small>{magic ? patron[view].title : officer[view].role}</small>
         {magic ? (
           <>
             <p>

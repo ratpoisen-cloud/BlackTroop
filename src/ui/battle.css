@@ -605,6 +605,9 @@
   animation: appear 0.22s;
   transition: transform 0.2s;
 }
+.handCard .cardFace {
+  pointer-events: none;
+}
 .handCard .art {
   flex: none;
 }
@@ -623,11 +626,11 @@
   box-shadow: 0 0 19px #ffa52b77;
   outline: 2px solid #ffe5a5;
 }
-.handCard:is(:hover, :focus-visible) {
+.handCard:where(:not(.selected)):is(:hover, :focus-visible) {
   z-index: 12;
   filter: none !important;
 }
-.handCard:is(:hover, :focus-visible) .cardFace {
+.handCard:where(:not(.selected)):is(:hover, :focus-visible) .cardFace {
   position: absolute;
   bottom: 0;
   left: 50%;
@@ -639,10 +642,10 @@
   border-color: #ffda91;
   filter: none;
 }
-.handCard:is(:hover, :focus-visible) .art {
+.handCard:where(:not(.selected)):is(:hover, :focus-visible) .art {
   height: 132px;
 }
-.handCard:is(:hover, :focus-visible) .effect {
+.handCard:where(:not(.selected)):is(:hover, :focus-visible) .effect {
   mask-image: none;
   overflow: visible;
   font-size: 16px;
@@ -732,10 +735,10 @@
 .result .label {
   justify-content: center;
 }
-.handCard:not(:hover, :focus-visible) .effect {
+.handCard:is(.selected, :not(:hover, :focus-visible)) .effect {
   display: none;
 }
-.handCard:not(:hover, :focus-visible) .briefEffect {
+.handCard:is(.selected, :not(:hover, :focus-visible)) .briefEffect {
   display: block;
   color: #ded8cb;
   margin: 0 4px;
@@ -743,10 +746,10 @@
   font-size: clamp(13px, 1vw, 16px);
   text-wrap: pretty;
 }
-.handCard:not(:hover, :focus-visible) .art {
+.handCard:is(.selected, :not(:hover, :focus-visible)) .art {
   height: 46%;
 }
-.handCard:is(:hover, :focus-visible) .art > div {
+.handCard:where(:not(.selected)):is(:hover, :focus-visible) .art > div {
   min-width: 132px;
 }
 .handCard.dim {
@@ -756,14 +759,14 @@
   filter: grayscale(0.6);
 }
 @media (max-height: 800px) {
-  .handCard:not(:hover, :focus-visible) .art {
+  .handCard:is(.selected, :not(:hover, :focus-visible)) .art {
     height: 42%;
   }
   .handCard .cardFace b {
     margin-top: 9px;
     font-size: 16px;
   }
-  .handCard:not(:hover, :focus-visible) .briefEffect {
+  .handCard:is(.selected, :not(:hover, :focus-visible)) .briefEffect {
     font-size: 13px;
   }
 }
@@ -777,7 +780,7 @@
   .handCard .cardFace b {
     font-size: 15px;
   }
-  .handCard:not(:hover, :focus-visible) .art {
+  .handCard:is(.selected, :not(:hover, :focus-visible)) .art {
     height: 39%;
   }
   .handCard .cardFace {
@@ -869,7 +872,7 @@
   .hand .handCard {
     min-width: 128px;
   }
-  .hand .handCard:is(:hover, :focus-visible) .cardFace {
+  .hand .handCard:where(:not(.selected)):is(:hover, :focus-visible) .cardFace {
     position: relative;
     bottom: auto;
     width: 100%;
@@ -878,13 +881,13 @@
     left: 0;
     translate: none;
   }
-  .hand .handCard:is(:hover, :focus-visible) .art {
+  .hand .handCard:where(:not(.selected)):is(:hover, :focus-visible) .art {
     height: 39%;
   }
-  .hand .handCard:is(:hover, :focus-visible) .effect {
+  .hand .handCard:where(:not(.selected)):is(:hover, :focus-visible) .effect {
     display: none;
   }
-  .hand .handCard:is(:hover, :focus-visible) .briefEffect {
+  .hand .handCard:where(:not(.selected)):is(:hover, :focus-visible) .briefEffect {
     display: block;
     color: #ded8cb;
     line-height: 1.13;
@@ -998,8 +1001,8 @@
   .hand .handCard {
     min-width: 122px;
   }
-  .handCard:not(:hover, :focus-visible) .art,
-  .hand .handCard:is(:hover, :focus-visible) .art {
+  .handCard:is(.selected, :not(:hover, :focus-visible)) .art,
+  .hand .handCard:where(:not(.selected)):is(:hover, :focus-visible) .art {
     height: 36%;
   }
   .handCard .cardFace b {

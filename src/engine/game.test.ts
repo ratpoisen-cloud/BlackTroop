@@ -26,6 +26,7 @@ it('проверяет графику и позиции в каждой волн
   for (const e of Object.values(enemy)) files.push(e.portrait, e.sprite)
   for (const f of towers) files.push(...f.tiers.map((t) => t.sprite))
   for (const m of missions) {
+    if (m.figure) files.push(m.figure.portrait)
     for (const suffix of ['-sky.jpg', '-battlefield.jpg', '-landmark.png'])
       files.push('assets/battlefields/' + m.id + suffix)
     for (const w of m.waves)
@@ -35,6 +36,13 @@ it('проверяет графику и позиции в каждой волн
       }
   }
   expect(files.filter((f) => !existsSync(f))).toEqual([])
+})
+it('у предводителей и сюжетных персонажей разные портреты', () => {
+  const portraits = missions.flatMap(({ boss, figure }) => [
+    enemy[boss.id].portrait,
+    ...(figure ? [figure.portrait] : []),
+  ])
+  expect(new Set(portraits).size).toBe(9)
 })
 it('собирает 20 карт из любой тройки и контракта', () => {
   for (const a of officers)
@@ -70,7 +78,7 @@ it('защищает тыл, учитывает уязвимость перед 
   hit(a, revived, 10)
   expect(a.pending).toHaveLength(0)
 })
-it('Душка блокирует духа и башню, манёвр снимает Нуль-поле', () => {
+it('Душечка блокирует духа и башню, манёвр снимает Нуль-поле', () => {
   let s = game(3, ['darling', 'croaker', 'captain'])
   spawn(s, 'barrow-ghost', 0)
   expect(blocked(s, s.enemies[3])).toBe(true)
@@ -158,7 +166,7 @@ it('контракты меняют стоимость, старт боя и п�
   expect(next.command).toBe(4)
   expect(targets(next, { kind: 'play', index: 0 })).toEqual([])
 })
-it('ограничивает манёвры Перевёртыша и обновляет перезарядку', () => {
+it('ограничивает манёвры Меняющего Облик и обновляет перезарядку', () => {
   let s = game(1, team, 'shifter')
   s = act(s, { kind: 'move', id: 'captain', target: '2' })
   expect(s.command).toBe(3)
@@ -188,4 +196,23 @@ it('раненый офицер выбывает, удар на открытой
   const next = act(s, { kind: 'end' })
   expect([next.camp, next.morale, next.team[0].hp]).toEqual([34, 3, 0])
   expect(game().team[0].hp).toBe(28)
+})
+
+it('использует имена первого романа в переводе А. Новикова', () => {
+  expect(officers.map(o => o.name)).toEqual([
+    'Капитан', 'Лейтенант', 'Костоправ', 'Эльмо', 'Одноглазый', 'Гоблин', 'Ворон', 'Душечка',
+  ])
+  expect(patrons.map(p => p.name)).toEqual([
+    'Госпожа', 'Душелов', 'Хромой', 'Меняющий Облик', 'Висельник', 'Молчун',
+  ])
+  expect(patrons.find(p => p.id === 'silent-man')?.title).toContain('Чёрного Отряда')
+  const limper = patrons.find(p => p.id === 'limper')!
+  expect(enemy['limper-avatar']).toMatchObject({
+    name: limper.name,
+    portrait: limper.portrait,
+    sprite: limper.fieldSprite,
+  })
+  expect(JSON.stringify([missions, officers, patrons, enemy, towers])).not.toMatch(
+    /Душк[аиуе]|Перевёртыш|Повешенный|Синдикат|Берила|Король Курганов|Аватар Хромого/
+  )
 })

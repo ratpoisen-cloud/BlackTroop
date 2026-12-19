@@ -21,3 +21,27 @@
 ## Уточнение боевого образа генерала
 
 > undefined
+
+## Портреты для «Северного похода»
+
+Встроенный ImageGen создал лист 1536 × 1024. Из каждой ячейки 512 × 512 экспортирован центральный квадрат 480 × 480 в JPEG с качеством 94. Имена в конфигурации и портреты связаны через [описания глав](../../data/campaigns.json).
+
+| Ряд | Слева | В центре | Справа |
+| --- | --- | --- | --- |
+| Предводители | [Вожак синих](blues-leader.jpg) | [Загребущий](raker.jpg) | [Твердец](harden.jpg) |
+| Сюжетные персонажи | [Синдик Берилла](beryl-syndic.jpg) | [Лорд Джалена](lord-jalena.jpg) | [Властелин](dominator.jpg) |
+
+Описание Загребущего, телосложение Твердеца, тревожное состояние синдика и внешность Джалены сверены с [текстом первого романа](https://www.litres.ru/book/glen-kuk/hroniki-chernogo-otryada-chernyy-otryad-zamok-teney-belaya-roza-34741454/chitat-onlayn/). Детали одежды, черты лиц, облик Властелина и собирательный образ Вожака синих передают художественную трактовку игры.
+
+### Промпт листа
+
+Use case: stylized-concept. Create a finished production portrait atlas with exactly six original dark medieval military fantasy character avatars. Landscape 1536x1024, exactly THREE equal columns by TWO equal rows. Each of the six panels is a perfect SQUARE full-bleed miniature portrait. The panels touch cleanly at thirds of width and at half of height. NO dividers, no frame, border, letters, writing, captions, numbers, UI or watermark.
+Each square contains a completely different single person, a tightly composed head and shoulders painted portrait. Large heads occupy about 70 percent of each panel's height. Center face and keep both eyes and chin inside the central circular safe area so it will read at 50 px. Strikingly distinct identities and ages, angular asymmetrical features. All six look like a cohesive set for the same premium illustrated fantasy strategy game. Master painter's grounded oil realism, tactile glazed pigments, subtle visible brush textures, believable anatomy, ancient patinated bronze and iron, frayed dyed wool. Atmospheric charcoal shadows, clear luminous faces under oblique overcast light and subtle amber edge light. Naturalistic desaturated earth palette with one precise muted color accent per portrait. Restrained, gritty, authentic, serious. No glamour, no stylized cartoon, no plastic fantasy rendering. No modern objects or technology.
+Fixed order, left to right:
+TOP LEFT: A powerful middle-aged leader of a harbor uprising with a bold weathered cobalt blue cloth tied across his forehead, unruly black curls, heavy black stubble, broken nose, olive skin, defiant upward glower and a thick rough blue scarf over an oiled leather dockworker jerkin. Distant ship masts and fires in cold salt fog at twilight. Not noble.
+TOP MIDDLE: A tall very lean elderly spellcaster general, sharply defined cheekbones and a long aristocratic nose. Thin silver hair swept back by the wind, clean shaven, lined skin, unnaturally arresting but realistic pale grey eyes looking directly at the viewer with quiet confidence. Grey hooded travelling cloak with hood DOWN, a small ancient bronze clasp. The cold snow of an alley at night, warm slit of faraway tavern light on one side of his face. No hat or crown.
+TOP RIGHT: An extraordinarily large, thick-necked warrior general in his forties. Bare head, short dark auburn hair, powerful brick-red squared beard, massive broad face, small furious eyes. Worn heavy iron armor with rust red scarf and the pommel of a great two-handed sword beside him. Hazy battlefield in muted bronze and traces of violet stormlight. His entire face clearly visible.
+BOTTOM LEFT: An aging, exhausted and frightened southern maritime magistrate, deeply receding hairline, damp grey wisps at temples, tired olive face with sweat on brow, sagging jowls, worried sidelong gaze, no beard. Rich dark wine civilian velvet robe with an intricate antique golden chain of office. Candlelit stone council room.
+BOTTOM MIDDLE: A haughty corpulent court general with a distinct soft round face powdered pale ivory over flushed cheeks, a meticulously trimmed small dark mustache, dark hair in neat oiled curls, chin lifted. High black and gold embroidered collar with gilded cuirass and a small garnet. Cool light from a palace garden at dusk. No modern powdered wig.
+BOTTOM RIGHT: A terrifying ancient imprisoned sorcerer sovereign, entirely HUMAN, handsome yet merciless, ageless cold face emerging from near black shadow, long straight black hair, dark eyes, simple thin severely geometric black iron brow circlet, shadowy black scale mail. Cold gray-green spectral sidelight, a suggestion of weathered burial stones behind him. Restrained ancient power. No skull, no horns, no monster, no glowing eyes.
+Ensure precisely six separate individual square portraits in two rows, no gaps and no text.

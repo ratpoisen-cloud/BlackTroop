@@ -90,7 +90,7 @@ function App() {
     else patch({ battle: b })
   }
   const titles = {
-    squad: 'Отряд и покровитель',
+    squad: 'Отряд и поддержка',
     deck: 'Колода · 20 карт',
     log: 'Анналы Отряда',
     help: 'Правила похода',
@@ -252,3 +252,9 @@ function App() {
   )
 }
 createRoot(document.getElementById('root')!).render(<App />)
+
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {})
+  })
+}
